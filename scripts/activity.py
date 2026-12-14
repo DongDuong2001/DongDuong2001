@@ -1,4 +1,4 @@
-"""Builds assets/activity.svg: contributions, grade and committers.top rank, in the personnel-file style.
+"""Builds assets/activity.svg: contributions, grade and committers.top rank, as a card matching sections.py.
 
 Runs daily from .github/workflows/activity.yml. Stdlib only.
 Env: GITHUB_TOKEN (required), GH_USER (default DongDuong2001).
@@ -11,10 +11,12 @@ import sys
 import urllib.request
 from html import escape
 
+from sections import card, cut
+
 USER = os.environ.get("GH_USER", "DongDuong2001")
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "assets", "activity.svg")
 RED = "#E8112D"
-HEAT = ["#141414", "#4a0710", "#7a0b18", "#b00e22", RED]
+HEAT = ["#17171b", "#4a0710", "#7a0b18", "#b00e22", RED]
 
 QUERY = """query($login:String!){user(login:$login){
   followers{totalCount} pullRequests{totalCount} issues{totalCount}
@@ -99,70 +101,39 @@ def build(u, rank, today):
     nz = sorted(d["contributionCount"] for d in days if d["contributionCount"])
     q = [nz[len(nz) * k // 4] for k in (1, 2, 3)] if nz else [0, 0, 0]
 
-    m = lambda x, y, s, t, fill, extra="": f'<text x="{x}" y="{y}" class="m" font-size="{s}" fill="{fill}"{extra}>{t}</text>'
-    b = [f'<path d="M18 0H1200V392L1182 410H0V18Z" fill="#050505"/><rect width="1200" height="410" fill="url(#scan)"/>',
-         f'<rect x="24" y="22" width="236" height="28" fill="{RED}"/>',
-         m(38, 41, 13, "activity // rank", "#050505", ' font-weight="700"'),
-         m(1176, 41, 12, f"file 3B-000 &#160;//&#160; updated {today} utc", "#777", ' text-anchor="end"'),
-         f'<path d="M24 50H1176" stroke="{RED}"/>',
-         # headline
-         m(56, 98, 12, "contributions // 12 mo", RED),
-         f'<text x="52" y="162" class="s" font-size="64" font-weight="800" fill="#f4f4f4">{cal["totalContributions"]:,}</text>',
-         m(56, 190, 11, "public + private, from the profile graph", "#5a5a5a")]
-    for i, (k, v) in enumerate([("commits", commits), ("pull reqs", prs), ("issues", issues), ("reviews", reviews)]):
-        x = 430 + i * 118
-        b += [m(x, 98, 11, k, "#5a5a5a"), m(x, 128, 22, f"{v:,}", "#dcdcdc", ' font-weight="700"')]
-    for i, (k, v) in enumerate([("streak", f"{cur} d"), ("longest", f"{longest} d"), ("private", f"{private:,}")]):
-        x = 430 + i * 118
-        b += [m(x, 166, 11, k, "#5a5a5a"), m(x, 196, 22, v, "#dcdcdc", ' font-weight="700"')]
-    if cur:  # live marker right after the current-streak value
-        b.append(f'<rect x="{430 + len(f"{cur} d") * 16.4 + 10:.0f}" y="179" width="10" height="10" fill="{RED}" class="blink"/>')
-    # grade + rank box, corner brackets like the banner
-    b += [f'<g stroke="{RED}" stroke-width="2" fill="none"><path d="M904 86V72H930M1150 72H1176V86M1176 196V210H1150M930 210H904V196"/></g>',
-          m(926, 102, 11, "grade", "#555"),
-          f'<text x="922" y="172" class="s gl" font-size="64" font-weight="800" fill="{RED}">{escape(lvl)}</text>',
-          f'<text x="922" y="172" class="s" font-size="64" font-weight="800" fill="#f4f4f4">{escape(lvl)}</text>',
-          m(926, 196, 11, f"top {pct:.0f}%", RED),
-          f'<path d="M1040 90V192" stroke="#2c2c2c"/>',
-          m(1058, 102, 11, "vn rank", "#555"),
-          m(1056, 150, 30 if rank else 26, f"#{rank}" if rank else "—", "#f4f4f4" if rank else "#5a5a5a", ' font-weight="800"'),
-          m(1058, 176, 10, "committers.top", "#666"),
-          m(1058, 196, 10, "all contribs" if rank else "at 48 followers", RED if rank else "#666")]
-    # heatmap: last 53 weeks
-    cells = []
+    def t(x, y, size, text, fill="#f4f4f5", weight=400, extra=""):
+        return f'<text x="{x}" y="{y}" font-size="{size}" font-weight="{weight}" fill="{fill}"{extra}>{text}</text>'
+
+    b = [card(1200, 370),
+         t(36, 46, 13, "活動記録  //  CONTRIBUTIONS, LAST 12 MONTHS", RED, 700, ' letter-spacing="2"'),
+         t(1164, 46, 13, f"Updated {today} UTC", "#71717a", 400, ' text-anchor="end"'),
+         t(34, 114, 60, f"{cal['totalContributions']:,}", weight=800),
+         t(36, 142, 14, "Public + private", "#71717a")]
+    stats = [("Commits", f"{commits:,}"), ("Pull requests", f"{prs:,}"), ("Issues", f"{issues:,}"), ("Reviews", f"{reviews:,}"),
+             ("Current streak", f"{cur} days"), ("Longest streak", f"{longest} days"), ("Private", f"{private:,}"),
+             ("Best day", f"{max((d['contributionCount'] for d in days), default=0):,}")]
+    for i, (k, v) in enumerate(stats):
+        x, y = 330 + (i % 4) * 150, 78 + (i // 4) * 54
+        b += [t(x, y, 13, k, "#71717a"), t(x, y + 24, 21, v, weight=700)]
+    b += [f'<path d="{cut(956, 66, 208, 92, 18)}" fill="{RED}" fill-opacity=".12" stroke="{RED}"/>',
+          t(976, 92, 13, "Grade", "#a1a1aa"), t(976, 140, 44, escape(lvl), weight=800),
+          t(1144, 92, 13, f"top {pct:.0f}%", RED, 700, ' text-anchor="end"'),
+          t(1144, 138, 14, f"VN #{rank}" if rank else "", "#a1a1aa", 600, ' text-anchor="end"')]
+    # heatmap: last 53 weeks, stretched to the card width
+    step = 1128 / 53
     for wi, w in enumerate(weeks[-53:]):
         for d in w["contributionDays"]:
             wd = dt.date.fromisoformat(d["date"]).isoweekday() % 7
-            cells.append(f'<rect x="{56 + wi * 16}" y="{238 + wd * 16}" width="13" height="13" '
-                         f'fill="{HEAT[heat_level(d["contributionCount"], q)]}"/>')
-    b += [m(56, 226, 11, "52 weeks", "#5a5a5a"), "".join(cells)]
-    lx = 934
-    b += [m(lx, 252, 11, "less", "#5a5a5a")] + [f'<rect x="{lx + 46 + i * 16}" y="242" width="13" height="13" fill="{c}"/>' for i, c in enumerate(HEAT)]
-    b += [m(lx + 132, 252, 11, "more", "#5a5a5a"),
-          m(lx, 296, 11, "best day", "#5a5a5a"),
-          m(lx, 322, 18, f"{max((d['contributionCount'] for d in days), default=0):,}", "#dcdcdc", ' font-weight="700"'),
-          m(lx + 120, 296, 11, "active", "#5a5a5a"),
-          m(lx + 120, 322, 18, f"{sum(1 for d in days if d['contributionCount'])} d", "#dcdcdc", ' font-weight="700"')]
-    b += [f'<rect x="24" y="378" width="300" height="10" fill="url(#haz)"/>',
-          m(340, 387, 11, "grade: github-readme-stats formula &#160;//&#160; regenerated daily", "#666"),
-          f'<g fill="{RED}"><rect x="1120" y="378" width="8" height="10"/><rect x="1134" y="378" width="8" height="10"/>'
-          f'<rect x="1148" y="378" width="8" height="10"/><rect x="1162" y="378" width="14" height="10"/></g>']
+            b.append(f'<rect x="{36 + wi * step:.1f}" y="{180 + wd * 22}" width="{step - 4:.1f}" height="18" '
+                     f'fill="{HEAT[heat_level(d["contributionCount"], q)]}"/>')
+    b += [t(36, 350, 13, f"{sum(1 for d in days if d['contributionCount'])} active days in the last year", "#71717a"),
+          t(1040, 350, 13, "Less", "#71717a", extra=' text-anchor="end"'), t(1164, 350, 13, "More", "#71717a", extra=' text-anchor="end"')]
+    b += [f'<rect x="{1048 + i * 16}" y="339" width="13" height="13" fill="{c}"/>' for i, c in enumerate(HEAT)]
 
-    head = f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 410" width="1200" height="410" role="img" aria-label="GitHub activity: {cal['totalContributions']:,} contributions in 12 months, grade {escape(lvl)}">
-<defs>
-<pattern id="scan" width="4" height="4" patternUnits="userSpaceOnUse"><rect width="4" height="1" fill="#0e0e0e"/></pattern>
-<pattern id="haz" width="16" height="16" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="8" height="16" fill="{RED}"/></pattern>
-<style>
-.m{{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;letter-spacing:.14em;text-transform:uppercase}}
-.s{{font-family:"Helvetica Neue",Helvetica,Arial,sans-serif}}
-.blink{{animation:bl 1.2s steps(1) infinite}}@keyframes bl{{50%{{opacity:0}}}}
-.gl{{opacity:0;animation:gl 6s steps(1) infinite}}
-@keyframes gl{{0%{{opacity:0}}91%{{opacity:.85;transform:translateX(-5px)}}92%{{opacity:0}}95%{{opacity:.7;transform:translateX(6px)}}96%{{opacity:0}}}}
-@media (prefers-reduced-motion:reduce){{*{{animation:none!important}}}}
-</style>
-</defs>
-"""
-    return head + "\n".join(x for x in b if x) + "\n</svg>\n"
+    head = (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 370" width="1200" height="370" role="img" '
+            f'aria-label="GitHub activity: {cal["totalContributions"]:,} contributions in 12 months, grade {escape(lvl)}" '
+            "font-family=\"-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif\">\n")
+    return head + "\n".join(b) + "\n</svg>\n"
 
 
 if __name__ == "__main__":
