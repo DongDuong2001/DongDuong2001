@@ -1,10 +1,1 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 199 52" width="199" height="52" role="img" aria-label="3bstudio.me">
-<defs>
-<pattern id="scan" width="4" height="4" patternUnits="userSpaceOnUse"><rect width="4" height="1" fill="#0e0e0e"/></pattern>
-<style>
-.m{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;letter-spacing:.14em;text-transform:uppercase}
-.s{font-family:"Helvetica Neue",Helvetica,Arial,sans-serif}
-</style>
-</defs>
-<path d="M10 0H199V42L189 52H0V10Z" fill="#E8112D"/><text x="22" y="32" class="m" font-size="15" fill="#050505" font-weight="800">3bstudio.me -&gt;</text>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 197 44" width="197" height="44" role="img" aria-label="3bstudio.me" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif"><path d="M13 1H196V31L184 43H1V13Z" fill="#E8112D" stroke="#E8112D" stroke-width="1.5"/><g transform="translate(18 13) scale(0.750)"><path fill="none" stroke="#08080a" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter" d="M12 2L21 7V17L12 22L3 17V7Z M3 12H21 M12 2L8 7V17L12 22L16 17V7Z"/></g><text x="46" y="28" font-size="14" font-weight="800" fill="#08080a" letter-spacing="1.5">3BSTUDIO.ME</text></svg>
