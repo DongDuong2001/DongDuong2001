@@ -1,23 +1,23 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 370" width="1200" height="370" role="img" aria-label="GitHub activity: 8,637 contributions in 12 months, grade A-" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 370" width="1200" height="370" role="img" aria-label="GitHub activity: 8,803 contributions in 12 months, grade A-" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif">
 <path d="M23 1H1199V347L1177 369H1V23Z" fill="#0b0b0d" stroke="#232329" stroke-width="1.5"/><path d="M1 76V23L23 1H150" fill="none" stroke="#E8112D" stroke-width="2.5"/><path d="M1130 1H1199V18" fill="none" stroke="#E8112D" stroke-width="2.5"/>
 <text x="36" y="46" font-size="13" font-weight="700" fill="#E8112D" letter-spacing="2">活動記録  //  CONTRIBUTIONS, LAST 12 MONTHS</text>
-<text x="1164" y="46" font-size="13" font-weight="400" fill="#71717a" text-anchor="end">Updated 2026-12-14 UTC</text>
-<text x="34" y="114" font-size="60" font-weight="800" fill="#f4f4f5">8,637</text>
+<text x="1164" y="46" font-size="13" font-weight="400" fill="#71717a" text-anchor="end">Updated 2026-12-15 UTC</text>
+<text x="34" y="114" font-size="60" font-weight="800" fill="#f4f4f5">8,803</text>
 <text x="36" y="142" font-size="14" font-weight="400" fill="#71717a">Public + private</text>
 <text x="330" y="78" font-size="13" font-weight="400" fill="#71717a">Commits</text>
-<text x="330" y="102" font-size="21" font-weight="700" fill="#f4f4f5">4,115</text>
+<text x="330" y="102" font-size="21" font-weight="700" fill="#f4f4f5">4,166</text>
 <text x="480" y="78" font-size="13" font-weight="400" fill="#71717a">Pull requests</text>
-<text x="480" y="102" font-size="21" font-weight="700" fill="#f4f4f5">201</text>
+<text x="480" y="102" font-size="21" font-weight="700" fill="#f4f4f5">208</text>
 <text x="630" y="78" font-size="13" font-weight="400" fill="#71717a">Issues</text>
 <text x="630" y="102" font-size="21" font-weight="700" fill="#f4f4f5">203</text>
 <text x="780" y="78" font-size="13" font-weight="400" fill="#71717a">Reviews</text>
 <text x="780" y="102" font-size="21" font-weight="700" fill="#f4f4f5">48</text>
 <text x="330" y="132" font-size="13" font-weight="400" fill="#71717a">Current streak</text>
-<text x="330" y="156" font-size="21" font-weight="700" fill="#f4f4f5">69 days</text>
+<text x="330" y="156" font-size="21" font-weight="700" fill="#f4f4f5">70 days</text>
 <text x="480" y="132" font-size="13" font-weight="400" fill="#71717a">Longest streak</text>
-<text x="480" y="156" font-size="21" font-weight="700" fill="#f4f4f5">69 days</text>
+<text x="480" y="156" font-size="21" font-weight="700" fill="#f4f4f5">70 days</text>
 <text x="630" y="132" font-size="13" font-weight="400" fill="#71717a">Private</text>
-<text x="630" y="156" font-size="21" font-weight="700" fill="#f4f4f5">4,054</text>
+<text x="630" y="156" font-size="21" font-weight="700" fill="#f4f4f5">4,162</text>
 <text x="780" y="132" font-size="13" font-weight="400" fill="#71717a">Best day</text>
 <text x="780" y="156" font-size="21" font-weight="700" fill="#f4f4f5">377</text>
 <path d="M974 66H1164V140L1146 158H956V84Z" fill="#E8112D" fill-opacity=".12" stroke="#E8112D"/>
@@ -388,10 +388,11 @@
 <rect x="1121.4" y="246" width="17.3" height="18" fill="#E8112D"/>
 <rect x="1121.4" y="268" width="17.3" height="18" fill="#E8112D"/>
 <rect x="1121.4" y="290" width="17.3" height="18" fill="#E8112D"/>
-<rect x="1121.4" y="312" width="17.3" height="18" fill="#b00e22"/>
+<rect x="1121.4" y="312" width="17.3" height="18" fill="#E8112D"/>
 <rect x="1142.7" y="180" width="17.3" height="18" fill="#E8112D"/>
 <rect x="1142.7" y="202" width="17.3" height="18" fill="#E8112D"/>
-<text x="36" y="350" font-size="13" font-weight="400" fill="#71717a">283 active days in the last year</text>
+<rect x="1142.7" y="224" width="17.3" height="18" fill="#E8112D"/>
+<text x="36" y="350" font-size="13" font-weight="400" fill="#71717a">284 active days in the last year</text>
 <text x="1040" y="350" font-size="13" font-weight="400" fill="#71717a" text-anchor="end">Less</text>
 <text x="1164" y="350" font-size="13" font-weight="400" fill="#71717a" text-anchor="end">More</text>
 <rect x="1048" y="339" width="13" height="13" fill="#17171b"/>
