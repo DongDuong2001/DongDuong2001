@@ -28,8 +28,8 @@
 <img src="assets/h-02-work.svg" alt="Work" width="100%">
 
 <a href="https://sukajanrandomphitruong.com/"><img src="assets/s-w-phitruong.svg" alt="random.phitruong, full-stack: shop and order site for a Vietnamese sukajan jacket studio" width="100%"></a>
-<a href="https://lehongkhanh.vn/"><img src="assets/s-w-h1t.svg" alt="H1T MICRO, solution architect and backend: nutrition and micronutrient platform, Next.js + Go, Supabase, PayOS, 2,800+ users" width="100%"></a>
-<a href="https://www.rmitvn-showcase.com/nightswatch10f37c09"><img src="assets/s-w-luvcraft.svg" alt="Luvcraft, technical lead: RMIT capstone with Project Pluto, AI fandom intelligence and brand-IP matching" width="100%"></a>
+<a href="https://lehongkhanh.vn/"><img src="assets/s-w-h1t.svg" alt="H1T MICRO, Backend Developer: nutrition and micronutrient platform, Next.js + Go, Supabase, PayOS, 3,000+ users" width="100%"></a>
+<a href="https://www.rmitvn-showcase.com/nightswatch10f37c09"><img src="assets/s-w-luvcraft.svg" alt="Luvcraft, Technical Team Lead: RMIT capstone with Project Pluto, AI fandom intelligence and brand-IP matching" width="100%"></a>
 
 <img src="assets/h-03-log.svg" alt="Log" width="100%">
 
