@@ -36,14 +36,14 @@ PRODUCTS = [  # key, icon, category, name, description lines, tags, repo for lat
 WORK = [  # key, icon, name, role, description lines, meta
     ("phitruong", "shirt", "random.phitruong", "Full-stack",
      ["Shop and order site for a Vietnamese sukajan", "jacket studio: catalogue, cart, order requests."], "Live"),
-    ("h1t", "nutrition", "H1T MICRO", "Solution architect, backend",
-     ["Nutrition and micronutrient platform.", "Next.js + Go, Supabase, PayOS."], "2,800+ users"),
-    ("luvcraft", "spark", "Luvcraft", "Technical lead",
+    ("h1t", "nutrition", "H1T MICRO", "Backend Developer",
+     ["Nutrition and micronutrient platform.", "Next.js + Go, Supabase, PayOS."], "3,000+ users"),
+    ("luvcraft", "spark", "Luvcraft", "Technical Team Lead",
      ["RMIT capstone with industry partner Project Pluto.", "AI fandom intelligence and brand-IP matching."], "RMIT capstone"),
 ]
 LOG = [("2026-11-27", "H1T MICRO passes 2,800 users"),
        ("2026-11-17", "3BCAD v1.2.0 released"),
-       ("2026-09-22", "Luvcraft final report submitted (tech lead, Team Nightswatch)")]
+       ("2026-09-22", "Luvcraft final report submitted (Technical Team Lead, Team Nightswatch)")]
 STACK = [("Daily", ["TypeScript", "Rust", "Go", "PostgreSQL", "Supabase", "Next.js", "Docker", "Linux"]),
          ("Also", ["Java", "Python", "Spring Boot", "FastAPI", "Flutter", "GitHub Actions"])]
 RULES = ["Build the simple version before the scalable one.",
